@@ -108,4 +108,42 @@
   .font-inter {
     font-family: 'Inter', system-ui, sans-serif;
   }
+  
+  /* Testimonial Carousel Styles */
+  .testimonial-carousel {
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .testimonial-slide {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  
+  /* Mobile carousel improvements */
+  @media (max-width: 768px) {
+    .carousel-nav-button {
+      display: none;
+    }
+    
+    .testimonial-carousel {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    
+    .testimonial-carousel::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .testimonial-slide {
+      scroll-snap-align: center;
+    }
+  }
+  
+  /* Smooth transitions for carousel */
+  .carousel-container {
+    transform-style: preserve-3d;
+  }
 }
