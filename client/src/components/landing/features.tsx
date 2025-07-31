@@ -1,4 +1,5 @@
 import { TrendingUp, Users, Shield, Settings, Plug, Smartphone } from "lucide-react";
+import { motion } from "framer-motion";
 
 const features = [
   {
@@ -47,9 +48,22 @@ const features = [
 
 export default function Features() {
   return (
-    <section id="features" className="py-16 lg:py-24 bg-white">
+    <motion.section 
+      id="features" 
+      className="py-16 lg:py-24 bg-white"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+      viewport={{ once: true }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          viewport={{ once: true }}
+        >
           <h2 className="text-3xl lg:text-5xl font-bold mb-6">
             Everything you need to <span className="gradient-text">succeed</span>
           </h2>
@@ -57,27 +71,34 @@ export default function Features() {
             Our comprehensive suite of tools and features helps businesses of all
             sizes streamline operations and accelerate growth.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {features.map((feature, index) => (
-            <div
+            <motion.div
               key={index}
-              className="feature-card card-hover bg-white p-8 rounded-2xl border border-gray-100 shadow-lg"
+              initial={{ opacity: 0, y: 30, scale: 0.9 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -8, transition: { duration: 0.2 } }}
+              className="feature-card bg-white p-8 rounded-2xl border border-gray-100 shadow-lg hover:shadow-xl transition-shadow duration-300"
             >
-              <div
+              <motion.div
                 className={`feature-icon w-16 h-16 rounded-2xl flex items-center justify-center mb-6 ${feature.color}`}
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                transition={{ duration: 0.2 }}
               >
                 <feature.icon className="w-8 h-8" />
-              </div>
+              </motion.div>
               <h3 className="text-xl font-semibold mb-4">{feature.title}</h3>
               <p className="text-gray-600 leading-relaxed">
                 {feature.description}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

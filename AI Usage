@@ -1,0 +1,14 @@
+## AI Tools Used
+- Primary tools: Replit, ChatGPT, VS code with copilot (Agents: chatGPT, Calude 4)
+
+- Key use cases: used chatGPT for prompt generation and idea for the website. Used Replit AI for the website development and the full structer. Used VS code editor for the final development.
+
+## Sample Prompts
+
+chatGpt: 1 see the tasks in this file and tell which one project is easy to make and help me with that. i have to make this project with AI so give me idea or prompt to build it easily. see the link i have created the website.  tell me does it met that user requirement of the file
+Replit: Create a modern Hero section in Next.js 14 using Tailwind CSS. It should include:
+- A bold headline
+- Supporting subtext
+- Call-to-action button
+- A right-side image or illustration
+- Mobile responsive layout
